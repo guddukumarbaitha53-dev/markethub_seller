@@ -2,42 +2,63 @@ const express = require("express");
 
 const router = express.Router();
 
-
-
 const {
 
   createProduct,
   getAllProducts,
   getSingleProduct,
   updateProduct,
-  deleteProduct
+  deleteProduct,
+  getProductsByCategory
 
 } = require("../Controllers/Productcontroller");
 
 
-
-/////// CREATE
-router.post("/ProductAdd", createProduct);
-
-
-
-////// GET ALL
-router.get("/ProductAllGet", getAllProducts);
+// CATEGORY PRODUCTS
+router.get(
+  "/category/:category_id",
+  getProductsByCategory
+);
 
 
 
-///// GET SINGLE
-router.get("/ProductSingle/:id", getSingleProduct);
+// CREATE
+router.post(
+  "/ProductAdd",
+  createProduct
+);
 
 
 
-///// UPDATE
-router.put("/ProductUpdate/:id", updateProduct);
+// GET ALL
+router.get(
+  "/ProductAllGet",
+  getAllProducts
+);
 
 
 
-////// DELETE
-router.delete("/a/:id", deleteProduct);
+// GET SINGLE
+router.get(
+  "/ProductSingle/:id",
+  getSingleProduct
+);
+
+
+
+// UPDATE
+router.put(
+  "/ProductUpdate/:id",
+  updateProduct
+);
+
+
+
+// DELETE
+router.delete(
+  "/a/:id",
+  deleteProduct
+);
 
 
 

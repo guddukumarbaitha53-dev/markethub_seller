@@ -346,5 +346,32 @@ exports.deleteProduct = async (req, res) => {
     });
 
   }
-
 };
+/////////
+// GET PRODUCTS BY CATEGORY
+exports.getProductsByCategory = async (req, res) => {
+
+  try {
+
+    const { category_id } = req.params;
+
+    const [products] = await db.query(
+
+      "SELECT * FROM products WHERE category_id=? ORDER BY id DESC",
+
+      [category_id]
+    );
+
+    res.json({
+      products
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      error: error.message
+    });
+
+  }
+};
+
